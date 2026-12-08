@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a field $K$ of characteristic $2$. Does there exist a three-dimensional commutative $K$-algebra $A$ whose minimum evolution embedding dimension is $3(3+1)/2=6$?",
+      "id": "field_and_source",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [CharP K 2],\n    let A := Fin 3 → K\n    let W := (Fin 3 ⊕ Fin 3) → K\n    ∃ (μ : A →ₗ[K] A →ₗ[K] A),\n      (∀ x y, μ x y = μ y x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An evolution algebra admits a natural basis $(e_i)$ such that $e_i e_j=0$ for $i\\ne j$.",
+      "id": "evolution_product",
+      "lean_fragment": "def CFVTernaryCharTwo.IsEvolutionProduct {K V : Type} [Field K]\n    [AddCommGroup V] [Module K V] (μ : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  (∀ x y, μ x y = μ y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι K V), ∀ i j, i ≠ j → μ (b i) (b j) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An evolution envelope is an evolution algebra $E$ together with an injective multiplicative $K$-linear map $f\\colon A\\to E$",
+      "id": "multiplicative_embedding",
+      "lean_fragment": "def CFVTernaryCharTwo.IsEmbedding {K A E : Type} [Field K]\n    [AddCommGroup A] [Module K A] [AddCommGroup E] [Module K E]\n    (μ : A →ₗ[K] A →ₗ[K] A) (ν : E →ₗ[K] E →ₗ[K] E) (f : A →ₗ[K] E) : Prop :=\n  Function.Injective f ∧ ∀ x y, f (μ x y) = ν (f x) (f y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$E^2\\subseteq f(A)$, where $E^2$ is the $K$-span of all products in $E$.",
+      "id": "attainment_and_span",
+      "lean_fragment": "      (∃ (ν : W →ₗ[K] W →ₗ[K] W) (f : A →ₗ[K] W),\n        Module.finrank K W = 6 ∧ CFVTernaryCharTwo.IsEvolutionProduct ν ∧\n        CFVTernaryCharTwo.IsEmbedding μ ν f ∧\n        ∀ x y, ν x y ∈ LinearMap.range f) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every finite-dimensional evolution algebra admitting an injective multiplicative $K$-linear map from $A$ has dimension at least $6$.",
+      "id": "universal_minimum",
+      "lean_fragment": "      ∀ (E : Type) [AddCommGroup E] [Module K E] [FiniteDimensional K E]\n        (ν : E →ₗ[K] E →ₗ[K] E) (f : A →ₗ[K] E),\n        CFVTernaryCharTwo.IsEvolutionProduct ν → CFVTernaryCharTwo.IsEmbedding μ ν f →\n          6 ≤ Module.finrank K E",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1f285eea5bb8ebe3f4538ac80acf0c30b111fed5",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for attainment at dimension three over every field of characteristic two, by an actual six-dimensional envelope and a lower bound for every finite-dimensional evolution embedding of its source.",
+      "credit": "Costoya, Fernández Ouaridi and Viruel ask Question 3.7. Kaygorodov, Martín González and Viruel restate attainment in Question 42. Dylan Z. Liu gives the written answer in Theorem 1.2 and §5.2. The pinned TrureTuring proof gives a perfect alternating witness.",
+      "motivation": "Question 3.7 asks whether the general triangular bound can be attained over a given field.",
+      "statement": "Fix a field $K$ of characteristic $2$. Does there exist a three-dimensional commutative $K$-algebra $A$ whose minimum evolution embedding dimension is $3(3+1)/2=6$?\n\nEquivalently, seek an $A$ admitting an evolution envelope $(E,f)$ of dimension $6$ such that every finite-dimensional evolution algebra admitting an injective multiplicative $K$-linear map from $A$ has dimension at least $6$.",
+      "title": "Sharpness of the ternary evolution envelope bound in characteristic two (CFV Question 3.7)"
+    },
+    "zh": {
+      "contribution": "对每个特征二域，目标要求一个三维源代数有六维演化包络，并且该源代数的每个有限维演化嵌入都至少需要六维。",
+      "credit": "Costoya、Fernández Ouaridi 与 Viruel 提出问题 3.7。Kaygorodov、Martín González 与 Viruel 在问题 42 重述可达性。Dylan Z. Liu 在定理 1.2 和第 5.2 节给出书面解答。固定的 TrureTuring 证明给出所有元素平方为零、且乘积张成全空间的见证。",
+      "motivation": "CFV 问题 3.7 询问一般的三角数上界能否在指定域上达到。",
+      "statement": "任取特征为 $2$ 的域 $K$。是否存在一个三维交换 $K$-代数 $A$，使其最小演化嵌入维数为 $3(3+1)/2=6$？\n\n等价地，寻找一个具有六维演化包络 $(E,f)$ 的 $A$，且任何接受从 $A$ 出发的保乘法单射 $K$-线性映射的有限维演化代数，其维数都至少为 $6$。",
+      "title": "特征二下三维演化包络维数上界的可达性（CFV 问题 3.7）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-023554-C9AF-CFVTernaryEvolutionEnvelopeCharTwo",
+  "review_scope": {
+    "boundary_cases": "Includes F₂ and infinite imperfect fields. An infinite-dimensional embedding cannot decrease a finite minimum.",
+    "correspondence": {
+      "conclusion": "A six-dimensional envelope exists and every finite-dimensional evolution algebra admitting an embedding of that same source has dimension at least six.",
+      "correspondence": "The bilingual statement, production digest, canonical target on main and target at the frozen source revision agree. The target defines evolution multiplication and embedding explicitly. Range membership for all products expresses containment of their span.",
+      "definitions": "CFV Definition 3.1 and Proposition 3.2, p. 5, give evolution envelopes and the projection from an arbitrary embedding to an envelope without changing the dimension. A natural basis has zero mixed products.",
+      "hypotheses": "Any field of characteristic two, with a commutative bilinear product on a three-dimensional source. The target products are bilinear and admit a natural basis.",
+      "reviewer": "site-review-U477QQdQ4b-s4gqUxlF-k3wX_wZ78FCeySODByhk9bE",
+      "scope": "The attainment clause in dimension three and characteristic two. The witness proof supplies alternation and perfection for its chosen product.",
+      "source_statement": "CFV arXiv:2609.32784v1, §3, Question 3.7, p. 7, specialized to n=3 in characteristic two. KMV arXiv:2610.22248v1, §2.2.6, Question 42, first sentence, p. 26, restates the attainment question for ideal embeddings."
+    },
+    "dependencies": "The target uses Mathlib. The separately checked affirmative adapter imports the fixed trureturing commit ae730907a652f2aa2eabd563a82c9a38e038b9d3 and applies ternary_product_attains_six.",
+    "domains": "All characteristic-two fields, three-dimensional source spaces, and all finite-dimensional evolution embedding targets over the fixed field. The Lean target represents finite-dimensional spaces by their types in Type and uses coordinate models for dimensions three and six.",
+    "nonvacuity": "The products of the three distinct basis pairs are a basis, while every element squares to zero. The same formula works over each field, and the diagonal and pair-coordinate construction gives the six-dimensional envelope.",
+    "preparer": "site-publication-1f285eea5bb8ebe3f4538ac80acf0c30b111fed5",
+    "reviewer": "site-review-U477QQdQ4b-s4gqUxlF-k3wX_wZ78FCeySODByhk9bE",
+    "source_sha256": "096b2b3085e0cde28fd4219b8a52564957be48839c3e7c5b113651f0c60f8d48",
+    "target_digest": "ac8d2ccba266d33c1ab4a7c55b53a6664ff62ae854ac939fb1a872c1800bf99b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cristina Costoya",
+      "Amir Fernández Ouaridi",
+      "Antonio Viruel"
+    ],
+    "locator": "arXiv:2609.32784v1, §3, Question 3.7, p. 7, restricted to dimension three and characteristic two. Definition 3.1 and Proposition 3.2, p. 5. See also arXiv:2610.22248v1, §2.2.6, Question 42, first sentence, p. 26. The ideal-embedding formulation of the same attainment question in this scope.",
+    "path": "README.md",
+    "prior_credit": "Costoya, Fernández Ouaridi and Viruel give the minimum dimension formula and the envelope construction in Theorem 3.5 and Corollary 3.6. Dylan Z. Liu proves attainment for every characteristic-two field in Theorem 1.2, with the dimension-three proof in §5.2. TrureTuring formalizes a perfect alternating witness and a lower bound for every finite-dimensional evolution target of a multiplicative linear embedding.",
+    "revision": "1f285eea5bb8ebe3f4538ac80acf0c30b111fed5",
+    "sha256": "096b2b3085e0cde28fd4219b8a52564957be48839c3e7c5b113651f0c60f8d48"
+  },
+  "source_digest": "096b2b3085e0cde28fd4219b8a52564957be48839c3e7c5b113651f0c60f8d48",
+  "sources": {
+    "README.md": {
+      "sha256": "096b2b3085e0cde28fd4219b8a52564957be48839c3e7c5b113651f0c60f8d48"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.CharP.Defs\nimport Mathlib.LinearAlgebra.Basis.Defs\nimport Mathlib.LinearAlgebra.FiniteDimensional.Defs\nimport Mathlib.LinearAlgebra.Pi\n\n/-- A commutative bilinear product with a natural basis. -/\ndef CFVTernaryCharTwo.IsEvolutionProduct {K V : Type} [Field K]\n    [AddCommGroup V] [Module K V] (μ : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  (∀ x y, μ x y = μ y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι K V), ∀ i j, i ≠ j → μ (b i) (b j) = 0\n\n/-- An injective linear map that preserves the source multiplication. -/\ndef CFVTernaryCharTwo.IsEmbedding {K A E : Type} [Field K]\n    [AddCommGroup A] [Module K A] [AddCommGroup E] [Module K E]\n    (μ : A →ₗ[K] A →ₗ[K] A) (ν : E →ₗ[K] E →ₗ[K] E) (f : A →ₗ[K] E) : Prop :=\n  Function.Injective f ∧ ∀ x y, f (μ x y) = ν (f x) (f y)\n\n/-- CFV Question 3.7 and KMV Question 42, in dimension three and characteristic two. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [CharP K 2],\n    let A := Fin 3 → K\n    let W := (Fin 3 ⊕ Fin 3) → K\n    ∃ (μ : A →ₗ[K] A →ₗ[K] A),\n      (∀ x y, μ x y = μ y x) ∧\n      (∃ (ν : W →ₗ[K] W →ₗ[K] W) (f : A →ₗ[K] W),\n        Module.finrank K W = 6 ∧ CFVTernaryCharTwo.IsEvolutionProduct ν ∧\n        CFVTernaryCharTwo.IsEmbedding μ ν f ∧\n        ∀ x y, ν x y ∈ LinearMap.range f) ∧\n      ∀ (E : Type) [AddCommGroup E] [Module K E] [FiniteDimensional K E]\n        (ν : E →ₗ[K] E →ₗ[K] E) (f : A →ₗ[K] E),\n        CFVTernaryCharTwo.IsEvolutionProduct ν → CFVTernaryCharTwo.IsEmbedding μ ν f →\n          6 ≤ Module.finrank K E\n",
+    "state": "preparing",
+    "target_digest": "ac8d2ccba266d33c1ab4a7c55b53a6664ff62ae854ac939fb1a872c1800bf99b"
+  },
+  "target_id": "proposition"
+}
