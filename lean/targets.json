@@ -24,6 +24,30 @@
           "value": "这道题衡量了在自然基中容纳混合乘积所需的最小维数。三维是该上界首次比源代数维数多出三个坐标的情形。在任意特征二域上达到上界，给出了统一的例子。"
         }
       },
+      "review": {
+        "boundary_cases": "Includes F₂ and infinite imperfect fields. An infinite-dimensional embedding cannot decrease a finite minimum.",
+        "correspondence": {
+          "conclusion": "A six-dimensional envelope exists and every finite-dimensional evolution algebra admitting an embedding of that same source has dimension at least six.",
+          "correspondence": "The bilingual statement, production digest, canonical target on main and target at the frozen source revision agree. The target defines evolution multiplication and embedding explicitly. Range membership for all products expresses containment of their span.",
+          "definitions": "CFV Definition 3.1 and Proposition 3.2, p. 5, give evolution envelopes and the projection from an arbitrary embedding to an envelope without changing the dimension. A natural basis has zero mixed products.",
+          "hypotheses": "Any field of characteristic two, with a commutative bilinear product on a three-dimensional source. The target products are bilinear and admit a natural basis.",
+          "reviewer": "site-review-U477QQdQ4b-s4gqUxlF-k3wX_wZ78FCeySODByhk9bE",
+          "scope": "The attainment clause in dimension three and characteristic two. The witness proof supplies alternation and perfection for its chosen product.",
+          "source_statement": "CFV arXiv:2609.32784v1, §3, Question 3.7, p. 7, specialized to n=3 in characteristic two. KMV arXiv:2610.22248v1, §2.2.6, Question 42, first sentence, p. 26, restates the attainment question for ideal embeddings."
+        },
+        "dependencies": "The target uses Mathlib. The separately checked affirmative adapter imports the fixed trureturing commit ae730907a652f2aa2eabd563a82c9a38e038b9d3 and applies ternary_product_attains_six.",
+        "domains": "All characteristic-two fields, three-dimensional source spaces, and all finite-dimensional evolution embedding targets over the fixed field. The Lean target represents finite-dimensional spaces by their types in Type and uses coordinate models for dimensions three and six.",
+        "evidence": {
+          "audit_sha256": "eca7f933b3397a4f8ca8207a17d1db8ed62259caa18663a33e08074d63c700b3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "85c97ffe36af0a9c1c74570ff53d315ce012760fd0a08d9489b32c070ec45cd7"
+        },
+        "nonvacuity": "The products of the three distinct basis pairs are a basis, while every element squares to zero. The same formula works over each field, and the diagonal and pair-coordinate construction gives the six-dimensional envelope.",
+        "preparer": "site-publication-1f285eea5bb8ebe3f4538ac80acf0c30b111fed5",
+        "reviewer": "site-review-U477QQdQ4b-s4gqUxlF-k3wX_wZ78FCeySODByhk9bE",
+        "source_sha256": "096b2b3085e0cde28fd4219b8a52564957be48839c3e7c5b113651f0c60f8d48",
+        "target_digest": "ac8d2ccba266d33c1ab4a7c55b53a6664ff62ae854ac939fb1a872c1800bf99b"
+      },
       "source": {
         "authors": [
           "Cristina Costoya",
@@ -36,7 +60,7 @@
         "revision": "1f285eea5bb8ebe3f4538ac80acf0c30b111fed5",
         "sha256": "096b2b3085e0cde28fd4219b8a52564957be48839c3e7c5b113651f0c60f8d48"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac8d2ccba266d33c1ab4a7c55b53a6664ff62ae854ac939fb1a872c1800bf99b"
     }
   }
