@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-023554-C9AF-CFVTernaryEvolutionEnvelopeCharTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a field $K$ of characteristic $2$. Does there exist a three-dimensional commutative $K$-algebra $A$ whose minimum evolution embedding dimension is $3(3+1)/2=6$?\n\nEquivalently, seek an $A$ admitting an evolution envelope $(E,f)$ of dimension $6$ such that every finite-dimensional evolution algebra admitting an injective multiplicative $K$-linear map from $A$ has dimension at least $6$.",
+          "title": "Sharpness of the ternary evolution envelope bound in characteristic two (CFV Question 3.7)",
+          "value": "This tests the exact cost of accommodating mixed products in a natural basis. Dimension three is the first case where the bound requires three coordinates in addition to the source dimension. Attainment over every characteristic-two field gives a uniform example of this cost."
+        },
+        "zh": {
+          "statement": "任取特征为 $2$ 的域 $K$。是否存在一个三维交换 $K$-代数 $A$，使其最小演化嵌入维数为 $3(3+1)/2=6$？\n\n等价地，寻找一个具有六维演化包络 $(E,f)$ 的 $A$，且任何接受从 $A$ 出发的保乘法单射 $K$-线性映射的有限维演化代数，其维数都至少为 $6$。",
+          "title": "特征二下三维演化包络维数上界的可达性（CFV 问题 3.7）",
+          "value": "这道题衡量了在自然基中容纳混合乘积所需的最小维数。三维是该上界首次比源代数维数多出三个坐标的情形。在任意特征二域上达到上界，给出了统一的例子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Cristina Costoya",
+          "Amir Fernández Ouaridi",
+          "Antonio Viruel"
+        ],
+        "locator": "arXiv:2609.32784v1, §3, Question 3.7, p. 7, restricted to dimension three and characteristic two. Definition 3.1 and Proposition 3.2, p. 5. See also arXiv:2610.22248v1, §2.2.6, Question 42, first sentence, p. 26. The ideal-embedding formulation of the same attainment question in this scope.",
+        "path": "README.md",
+        "prior_credit": "Costoya, Fernández Ouaridi and Viruel give the minimum dimension formula and the envelope construction in Theorem 3.5 and Corollary 3.6. Dylan Z. Liu proves attainment for every characteristic-two field in Theorem 1.2, with the dimension-three proof in §5.2. TrureTuring formalizes a perfect alternating witness and a lower bound for every finite-dimensional evolution target of a multiplicative linear embedding.",
+        "revision": "1f285eea5bb8ebe3f4538ac80acf0c30b111fed5",
+        "sha256": "096b2b3085e0cde28fd4219b8a52564957be48839c3e7c5b113651f0c60f8d48"
+      },
+      "state": "preparing",
+      "target_digest": "ac8d2ccba266d33c1ab4a7c55b53a6664ff62ae854ac939fb1a872c1800bf99b"
+    }
+  }
 }
