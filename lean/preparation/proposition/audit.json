@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The field can be F₂, an extension of F₂, or an infinite field including an imperfect one.",
+      "clause": "field_and_source",
+      "conclusion": "A witness commutative three-dimensional algebra is sought over every such K.",
+      "definitions": "A is the coordinate space Fin 3 → K and μ is a bilinear product written as a curried linear map.",
+      "dependencies": "The coordinate space has dimension three by its coordinate basis. Any three-dimensional source can be transported to this model along a linear equivalence.",
+      "hypotheses": "Field K and CharP K 2. The product μ is symmetric on all pairs.",
+      "nonvacuity": "The mixed basis products e₀e₁=e₀, e₀e₂=e₁ and e₁e₂=e₂, with zero basis squares, define a witness over each K.",
+      "quantifiers": "Each field K of characteristic two has some witness product μ.",
+      "scope_and_credit": "CFV Question 3.7, p. 7, and KMV Question 42, p. 26, restricted to n=3 and characteristic two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Basis squares may vanish. Mixed-product vanishing is imposed only for distinct basis vectors.",
+      "clause": "evolution_product",
+      "conclusion": "The defined predicate expresses exactly the evolution algebra condition for such a product.",
+      "definitions": "A Module.Basis is a Hamel basis. The natural basis restriction is the vanishing of mixed products.",
+      "dependencies": "Mathlib linear maps and Module.Basis.",
+      "hypotheses": "The carrier is a vector space with a bilinear product over K.",
+      "nonvacuity": "The coordinate basis of the six-dimensional construction is natural.",
+      "quantifiers": "The product is symmetric on all pairs and there exists a basis with zero products on every pair of distinct indices.",
+      "scope_and_credit": "CFV v1, p. 1, defining paragraph, and Definition 3.1, p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The algebra convention permits nonassociative and nonunital products.",
+      "clause": "multiplicative_embedding",
+      "conclusion": "The map identifies the source with a subalgebra of the target.",
+      "definitions": "A LinearMap carries additivity and K-linearity. The equation compares f(μ(x,y)) with ν(f(x),f(y)).",
+      "dependencies": "Mathlib linear maps and Function.Injective.",
+      "hypotheses": "The two bilinear products and the K-linear map are supplied.",
+      "nonvacuity": "The six-coordinate construction retains the original three coordinates, which gives injectivity.",
+      "quantifiers": "The map is injective and the multiplicativity equation holds for every x and y.",
+      "scope_and_credit": "CFV Definition 3.1 and Proposition 3.2, p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Using coordinates on W covers any dimension-six target by transport along a linear equivalence.",
+      "clause": "attainment_and_span",
+      "conclusion": "A six-dimensional evolution envelope exists, with its entire product span in the source image.",
+      "definitions": "W is the six-coordinate space (Fin 3 ⊕ Fin 3) → K. A linear image is a submodule, so pointwise membership is equivalent to containment of the product span.",
+      "dependencies": "Mathlib finrank and LinearMap.range. The proof uses CFV’s diagonal and pair-coordinate construction.",
+      "hypotheses": "Use the witness μ from the same existential and the two predicates for evolution and embedding.",
+      "nonvacuity": "The three source coordinates and the three pair sums give the pinned construction. Its square map lands in the source image.",
+      "quantifiers": "There exist a product ν and an embedding f for the chosen μ. Every product ν(x,y) lies in the image of f.",
+      "scope_and_credit": "CFV Definition 3.1, Proposition 3.2 and Theorem 3.5, pp. 5–6. The containment implies that the embedding image is an ideal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finiteness suffices for the comparison because dimension six is attained. An ideal embedding is included, and Proposition 3.2 converts an embedding to an envelope in the same dimension.",
+      "clause": "universal_minimum",
+      "conclusion": "The minimum dimension of an evolution embedding of the witness equals six.",
+      "definitions": "The dimension is Module.finrank K E. Six is attained by the preceding conjunct.",
+      "dependencies": "The fixed proof applies Frobenius to a matrix left-inverse identity and then uses rank-nullity. This uses field characteristic two and requires no Frobenius surjectivity.",
+      "hypotheses": "E is finite-dimensional and admits the stated evolution product and embedding. The lower bound has no product-span condition on E.",
+      "nonvacuity": "The selected μ has μ(x,x)=0 for every x, and its three mixed basis products span the whole source. Both rank and nullity of the natural-basis square map are at least three.",
+      "quantifiers": "For all finite-dimensional E over K and all ν and f satisfying the evolution and embedding predicates, the lower bound applies to the same μ.",
+      "scope_and_credit": "CFV Proposition 3.2 and Corollary 3.6. Liu, Theorem 1.2 and §5.2, supplies the subsequent written result. TrureTuring’s ternary_product_attains_six supplies the formal witness and lower bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "85c97ffe36af0a9c1c74570ff53d315ce012760fd0a08d9489b32c070ec45cd7",
+  "repository": "lean4human/L4H-20261208-023554-C9AF-CFVTernaryEvolutionEnvelopeCharTwo",
+  "reviewer_operation": "site-review-U477QQdQ4b-s4gqUxlF-k3wX_wZ78FCeySODByhk9bE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The CFV PDF asks the fixed-field attainment question at Question 3.7. Proposition 3.2 projects the target multiplication to the embedding image and preserves its natural basis, its dimension and the original embedding. This identifies the minimum among arbitrary evolution embeddings with the minimum among ideal embeddings in KMV Question 42. The manuscript and target specialize the question to n=3 and characteristic two. The existential dimension-six construction and universal lower bound exhaust the minimum assertion. The original paper supplies the general construction and minimum formula. The later proof of the restricted attainment claim is credited to Liu, and the formal answer to the pinned TrureTuring declaration.",
+  "source_digest": "096b2b3085e0cde28fd4219b8a52564957be48839c3e7c5b113651f0c60f8d48",
+  "target_id": "proposition"
+}
